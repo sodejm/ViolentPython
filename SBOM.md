@@ -1,0 +1,5 @@
+# Software bill of materials
+
+`sbom.cdx.json` is a deterministic CycloneDX 1.6 inventory of the tracked Python scripts and their identified direct runtime requirements. The repository has no dependency lockfile. Python, pexpect, the imported `pxssh` and `nmap` modules, and the `ssh` executable are unpinned; the source describes `pxssh` as part of pexpect, but its distribution and version are not established. The inventory does not represent installed packages, transitive dependencies, operating system packages, CI tools, or built artifacts. Some scripts use Python 2 syntax and at least one has an existing syntax error; this inventory does not establish that the scripts run.
+
+When a script or the README changes, review its dependencies, update the reviewed hashes and inventory in `scripts/generate_sbom.py`, regenerate the SBOM, and commit both. New non-Markdown tracked files must be reviewed and added to the inventory scope. Additional Markdown is treated as documentation; add any dependency declarations to the reviewed inventory. Run `python3 scripts/generate_sbom.py --check` to check the committed file. CI enforces this check for pull requests.
